@@ -1,0 +1,10 @@
+{
+  "display_name": "Sora Storyweaver",
+  "loading_order": 35,
+  "requires": [],
+  "optional": [],
+  "js": "index.js",
+  "css": "style.css",
+  "author": "Sora Storyweaver",
+  "version": "0.1.1"
+}
