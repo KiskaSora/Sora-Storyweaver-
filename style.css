@@ -92,3 +92,12 @@
 #sw-wand .sw-menu-copy {display:flex;flex-direction:column;min-width:0;gap:2px;}
 #sw-wand-status {font-size:0.76em;opacity:.8;color:var(--SmartThemeQuoteColor, currentColor);white-space:normal;overflow-wrap:anywhere;}
 #sw-status {color:var(--sw-accent);overflow-wrap:anywhere;}
+
+/* 0.2.0 — theme-native Fate panel */
+#sw-dialog .sw-nav {grid-template-columns:repeat(4,minmax(0,1fr));}
+#sw-dialog .sw-fate-card {display:grid;gap:8px;padding:14px;border:1px solid var(--sw-line);border-radius:14px;background:var(--sw-panel);overflow-wrap:anywhere;}
+#sw-dialog .sw-fate-card .sw-eyebrow {color:var(--sw-accent);letter-spacing:1.6px;}
+#sw-dialog .sw-fate-card h2 {font-size:21px;margin:0;}
+#sw-dialog .sw-fate-card p {margin:0;line-height:1.5;}
+#sw-dialog .sw-body>button:disabled {opacity:.55;cursor:not-allowed;}
+@media (max-width:350px){#sw-dialog .sw-nav button{font-size:10px;}}
