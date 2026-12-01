@@ -1,0 +1,90 @@
+/* All palette tokens inherit the active SillyTavern SmartTheme. */
+#sw-dialog {
+  --sw-text: var(--SmartThemeBodyColor, #deded5);
+  --sw-accent: var(--SmartThemeQuoteColor, var(--sw-text));
+  --sw-tint: var(--SmartThemeBlurTintColor, #232323);
+  --sw-border: var(--SmartThemeBorderColor, currentColor);
+  --sw-shadow: var(--SmartThemeShadowColor, #0008);
+  --sw-bg: var(--sw-tint);
+  --sw-panel: var(--sw-bg);
+  --sw-control: var(--sw-bg);
+  --sw-muted: var(--sw-text);
+  --sw-line: var(--sw-border);
+  --sw-active-bg: var(--sw-bg);
+  box-sizing: border-box;
+  width: min(460px, calc(100vw - 22px));
+  max-width: calc(100vw - 22px);
+  max-height: 85vh;
+  max-height: 85dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--sw-line);
+  border-radius: 20px;
+  background: var(--sw-bg);
+  color: var(--sw-text);
+  box-shadow: 0 16px 55px var(--sw-shadow);
+  font-family: inherit;
+  color-scheme: inherit;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--sw-line) transparent;
+}
+/* Keep the dialog legible even when the theme uses a very transparent tint. */
+@supports (color: rgb(from red r g b / 1)) {
+  #sw-dialog { --sw-bg: rgb(from var(--sw-tint) r g b / 1); }
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+  #sw-dialog {
+    --sw-panel: color-mix(in srgb, var(--sw-bg) 94%, var(--sw-text) 6%);
+    --sw-control: color-mix(in srgb, var(--sw-bg) 89%, var(--sw-text) 11%);
+    --sw-muted: color-mix(in srgb, var(--sw-text) 78%, var(--sw-bg) 22%);
+    --sw-line: color-mix(in srgb, var(--sw-text) 24%, var(--sw-bg) 76%);
+    --sw-active-bg: color-mix(in srgb, var(--sw-bg) 78%, var(--sw-accent) 22%);
+    scrollbar-color: color-mix(in srgb, var(--sw-accent) 45%, var(--sw-bg)) transparent;
+  }
+}
+#sw-dialog::backdrop {
+  background: var(--SmartThemeShadowColor, #0008);
+  backdrop-filter: blur(4px);
+}
+#sw-dialog * { box-sizing: border-box; }
+#sw-dialog .sw-head {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 20px;
+  background: var(--sw-panel);
+  background: linear-gradient(130deg, var(--sw-active-bg), var(--sw-bg));
+  border-bottom: 1px solid var(--sw-line);
+}
+#sw-dialog .sw-eyebrow { font-size: 10px; letter-spacing: 2px; color: var(--sw-accent); }
+#sw-dialog h2 { font-family: inherit; font-size: 26px; margin: 6px 0; color: var(--sw-text); font-weight: normal; }
+#sw-dialog small, #sw-dialog .sw-muted { color: var(--sw-muted); font-size: 12px; line-height: 1.55; }
+#sw-dialog .sw-body { padding: 14px; display: grid; gap: 12px; }
+#sw-dialog button, #sw-dialog select, #sw-dialog textarea {
+  font: inherit; color: var(--sw-text); background: var(--sw-control);
+  border: 1px solid var(--sw-line); border-radius: 10px; padding: 10px; min-width: 0;
+}
+#sw-dialog select option { color: var(--sw-text); background: var(--sw-bg); }
+#sw-dialog textarea::placeholder { color: var(--sw-muted); }
+#sw-dialog button { cursor: pointer; min-height: 40px; }
+#sw-dialog button:hover { border-color: var(--sw-accent); }
+#sw-dialog :is(button, select, textarea, input, summary):focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
+#sw-dialog .sw-close { font-size: 23px; padding: 0 12px; background: transparent; }
+#sw-dialog .sw-nav, #sw-dialog .sw-actions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+#sw-dialog .sw-nav button { font-size: 12px; padding: 8px 3px; }
+#sw-dialog .sw-actions { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#sw-dialog button.sw-active { background: var(--sw-active-bg); border-color: var(--sw-accent); box-shadow: inset 0 -2px 0 var(--sw-accent); }
+#sw-dialog .sw-field { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 10px; background: var(--sw-panel); border-radius: 10px; font-size: 13px; }
+#sw-dialog .sw-field select { max-width: 56%; font-size: 12px; }
+#sw-dialog .sw-mods { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+#sw-dialog input[type=checkbox] { accent-color: var(--sw-accent); width: 19px; height: 19px; flex-shrink: 0; }
+#sw-dialog textarea { width: 100%; resize: vertical; min-height: 60px; font-size: 12px; line-height: 1.5; }
+#sw-dialog details > * { margin-bottom: 8px; }
+#sw-dialog details label { display: block; color: var(--sw-muted); font-size: 13px; }
+#sw-dialog p { margin: 0; }
+#sw-dialog footer { text-align: center; border-top: 1px solid var(--sw-line); padding-top: 10px; }
+#sw-wand { cursor: pointer; }
+@media (max-width: 350px) {
+  #sw-dialog .sw-mods { grid-template-columns: 1fr; }
+  #sw-dialog .sw-body { padding: 10px; }
+}
