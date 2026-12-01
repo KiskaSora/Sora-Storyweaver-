@@ -88,3 +88,7 @@
   #sw-dialog .sw-mods { grid-template-columns: 1fr; }
   #sw-dialog .sw-body { padding: 10px; }
 }
+
+#sw-wand .sw-menu-copy {display:flex;flex-direction:column;min-width:0;gap:2px;}
+#sw-wand-status {font-size:0.76em;opacity:.8;color:var(--SmartThemeQuoteColor, currentColor);white-space:normal;overflow-wrap:anywhere;}
+#sw-status {color:var(--sw-accent);overflow-wrap:anywhere;}
